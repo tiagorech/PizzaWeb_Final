@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?display=swap&family=Be+Vietnam+Pro:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900"
+    />
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Pedido Confirmado!</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="layout-container">
+            <header class="header">
+                <div class="header-logo">
+                    <div class="logo-icon"></div>
+                    <h2 class="logo-text">Pizza Palace</h2>
+                </div>
+                <div class="header-right">
+                    <nav class="nav-menu">
+                        <a href="index.html" class="nav-link">Menu</a>
+                    </nav>
+                </div>
+            </header>
+            
+            <main class="main-content checkout-content">
+                <div class="checkout-card">
+                    <p class="success-icon">✅</p>
+                    
+                    <h1 class="checkout-title">
+                        Pedido Realizado com Sucesso!
+                    </h1>
+                    
+                    <p class="checkout-subtitle" id="mensagem-cliente">
+                        Obrigado por sua preferência, [Nome do Cliente]!
+                    </p>
+
+                    <div class="checkout-details">
+                        <p class="details-title">Detalhes da Transação:</p>
+                        <p class="detail-item">
+                            <strong>Número do Pedido:</strong> 
+                            <span id="pedido-id" class="detail-value">...</span>
+                        </p>
+                        <p class="detail-item">
+                            <strong>Entrega em:</strong> 
+                            <span id="pedido-endereco" class="detail-value">...</span>
+                        </p>
+                        <p class="detail-item detail-total">
+                            <strong>Valor Total:</strong> 
+                            <span id="pedido-total" class="total-value">...</span>
+                        </p>
+                    </div>
+
+                    <a href="index.html" class="btn btn-back">
+                        <span>Voltar ao Menu</span>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dadosRaw = localStorage.getItem('pedidoConfirmado');
+            
+            if (dadosRaw) {
+                const pedido = JSON.parse(dadosRaw);
+
+                const total = pedido.pizzas.reduce((sum, pizza) => sum + pizza.preco, 0);
+
+                document.getElementById('mensagem-cliente').textContent = `Obrigado por sua preferência, ${pedido.cliente.nome}!`;
+                document.getElementById('pedido-id').textContent = pedido.id || 'N/A'; 
+                document.getElementById('pedido-endereco').textContent = pedido.cliente.endereco;
+                document.getElementById('pedido-total').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+                localStorage.removeItem('pedidoConfirmado');
+            } else {
+                document.getElementById('mensagem-cliente').textContent = 'Obrigado por sua preferência! Detalhes não encontrados.';
+            }
+        });
+    </script>
+</body>
+</html>

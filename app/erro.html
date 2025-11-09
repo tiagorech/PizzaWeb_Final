@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?display=swap&family=Be+Vietnam+Pro:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900"
+    />
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Erro no Pedido</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="layout-container">
+            <main class="main-content checkout-content">
+                <div class="error-card">
+                    <p class="error-icon">❌</p>
+                    
+                    <h1 class="error-title">
+                        Falha ao Processar Pedido
+                    </h1>
+                    
+                    <p class="error-subtitle">
+                        Não foi possível finalizar seu pedido. Verifique os dados e tente novamente.
+                    </p>
+
+                    <div class="error-details">
+                        <p class="details-title">Detalhe do Erro:</p>
+                        <p class="error-message" id="erro-detalhe">
+                            ...
+                        </p>
+                    </div>
+
+                    <a href="pedido.html" class="btn btn-error">
+                        <span>Tentar Novamente</span>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const erroMensagem = localStorage.getItem('erroMensagem');
+            if (erroMensagem) {
+                document.getElementById('erro-detalhe').textContent = erroMensagem;
+                localStorage.removeItem('erroMensagem');
+            } else {
+                document.getElementById('erro-detalhe').textContent = 'Detalhes do erro não especificados pelo servidor.';
+            }
+        });
+    </script>
+</body>
+</html>
